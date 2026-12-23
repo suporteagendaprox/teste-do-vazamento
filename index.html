@@ -252,7 +252,7 @@
   $('restart').addEventListener('click',function(){step=0;answers={};result=null;show('intro')});
   $('share').addEventListener('click',function(){
     if(!result) return;
-    var url=location.href.split(/[?#]/)[0]+'?utm_source=compartilhamento&utm_medium=whatsapp&utm_campaign=teste_vazamento&utm_content='+encodeURIComponent(answers.niche||'geral');
+    var url='https://suporteagendaprox.github.io/teste-do-vazamento/?utm_source=compartilhamento&utm_medium=compartilhamento&utm_campaign=teste_vazamento&utm_content='+encodeURIComponent(answers.niche||'geral');
     var text='Fiz o Teste do Vazamento do AgendaPro: meu índice foi '+result.score+'/100 e cerca de '+fmt(result.monthly)+' por mês podem estar escapando da minha agenda entre horários perdidos e clientes que somem.\n\nQuero ver se sua agenda está melhor ou pior que a minha. Faça o teste gratuito em 30 segundos:';
     if(navigator.share){navigator.share({title:'Teste do Vazamento AgendaPro',text:text,url:url}).catch(function(){})}
     else{window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank')}
